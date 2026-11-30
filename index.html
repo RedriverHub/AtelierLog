@@ -5,19 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Welcome · AtelierLog</title>
-  <meta name="description" content="AtelierLog helps tailors and studios track garments from measurements to delivery—on your iPhone, with photos and tools on one device." />
+  <title>Welcome · atelierlog</title>
+  <meta name="description" content="atelierlog helps tailors and studios track garments from measurements to delivery—on your iPhone, with photos and tools on one device." />
   <!--
-    Deploy: upload this file and the screenshots/ folder together (same origin).
+    Deploy: upload this file to your host.
     In the app, set AppIntroConfig.welcomePageURLString to this page.
     Bridge: closeGuide receives [r, g, b, tag, "prefix,prefix"] on load,
     and an empty array when Continue is tapped.
   -->
-  <script>
-    window.ATELIERLOG_PAGE = {
-      assetBase: "./screenshots"
-    };
-  </script>
   <style>
     :root {
       --bg: #f6f3ef;
@@ -158,46 +153,6 @@
 
     .steps span { font-size: 0.95rem; color: var(--muted); }
 
-    .shots-wrap {
-      margin: 0 -20px;
-      padding: 4px 20px 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-
-    .shots-wrap::-webkit-scrollbar { display: none; }
-
-    .shots {
-      display: flex;
-      gap: 14px;
-      width: max-content;
-    }
-
-    .shot {
-      flex: 0 0 min(72vw, 260px);
-      scroll-snap-align: start;
-      margin: 0;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .shot figcaption {
-      padding: 8px 12px 10px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-    }
-
     .note {
       font-size: 0.9rem;
       color: var(--muted);
@@ -254,7 +209,7 @@
       </svg>
     </div>
 
-    <h1>Welcome to AtelierLog</h1>
+    <h1>Welcome to atelierlog</h1>
     <p class="lead">
       Keep every bespoke garment on track—client, measurements, stages, photos, quotes, and delivery— in one place on your iPhone.
     </p>
@@ -295,11 +250,6 @@
       </li>
     </ol>
 
-    <h2>Inside the app</h2>
-    <div class="shots-wrap" aria-label="App previews">
-      <div class="shots" id="shots"></div>
-    </div>
-
     <p class="note">
       Appearance follows your iPhone light or dark mode. Change length units and theme anytime in <strong>Settings</strong>.
       Privacy details are in Settings → About.
@@ -308,39 +258,12 @@
 
   <div class="bar">
     <div class="bar-inner">
-      <button type="button" id="continueBtn">Continue to AtelierLog</button>
+      <button type="button" id="continueBtn">Continue to atelierlog</button>
     </div>
   </div>
 
   <script>
     (function () {
-      var shots = [
-        { file: "01-dashboard.png", label: "Dashboard" },
-        { file: "02-garments.png", label: "Garments" },
-        { file: "03-detail.png", label: "Detail" },
-        { file: "05-statistics.png", label: "Statistics" },
-        { file: "08-measurements.png", label: "Measurements" }
-      ];
-      var base = (window.ATELIERLOG_PAGE && window.ATELIERLOG_PAGE.assetBase) || "./screenshots";
-      base = base.replace(/\/$/, "");
-      var row = document.getElementById("shots");
-      shots.forEach(function (s) {
-        var fig = document.createElement("figure");
-        fig.className = "shot";
-        var img = document.createElement("img");
-        img.src = base + "/" + s.file;
-        img.alt = s.label;
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.width = 603;
-        img.height = 1311;
-        var cap = document.createElement("figcaption");
-        cap.textContent = s.label;
-        fig.appendChild(img);
-        fig.appendChild(cap);
-        row.appendChild(fig);
-      });
-
       var bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.closeGuide;
 
       function post(payload) {
